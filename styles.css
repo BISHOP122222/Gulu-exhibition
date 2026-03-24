@@ -16,10 +16,12 @@
   --white: #ffffff;
   --shadow-soft: 0 28px 60px rgba(18, 25, 35, 0.12);
   --shadow-strong: 0 34px 90px rgba(12, 22, 32, 0.18);
+  --shadow-card: 0 22px 44px rgba(18, 25, 35, 0.1);
   --radius-lg: 36px;
   --radius-xl: 52px;
   --font-display: "Bahnschrift", "Trebuchet MS", "Segoe UI", sans-serif;
   --font-body: "Aptos", "Segoe UI", "Calibri", sans-serif;
+  --transition-smooth: 560ms cubic-bezier(0.2, 0.7, 0, 1);
 }
 
 *,
@@ -72,12 +74,12 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: 0.9rem 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 0.82rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.58);
   border-radius: 999px;
-  background: rgba(255, 252, 247, 0.72);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 16px 36px rgba(18, 25, 35, 0.09);
+  background: rgba(255, 252, 247, 0.76);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 32px rgba(18, 25, 35, 0.09);
 }
 
 .brand-lockup {
@@ -159,14 +161,14 @@ button {
   display: grid;
   justify-items: end;
   gap: 0.12rem;
-  padding: 0.5rem 0.65rem;
+  padding: 0.48rem 0.62rem;
   border: 0;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.58);
   color: var(--muted);
   cursor: pointer;
   backdrop-filter: blur(14px);
-  transition: transform 220ms ease, background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+  transition: transform 220ms ease, background-color 220ms ease, color 220ms ease, box-shadow 220ms ease, opacity 220ms ease;
 }
 
 .progress-link:hover,
@@ -208,7 +210,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.9rem 1.05rem;
+  padding: 0.82rem 1rem;
   border: 1px solid rgba(23, 32, 43, 0.08);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.82);
@@ -248,11 +250,11 @@ button {
   z-index: 20;
   transform: translateX(-50%);
   margin: 0;
-  padding: 0.7rem 1rem;
+  padding: 0.64rem 0.95rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.82);
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   box-shadow: 0 14px 30px rgba(18, 25, 35, 0.12);
   backdrop-filter: blur(10px);
   transition: opacity 260ms ease, transform 260ms ease;
@@ -270,7 +272,7 @@ button {
 .section {
   position: relative;
   min-height: 100svh;
-  padding: 8rem 6vw 5rem;
+  padding: clamp(7rem, 8vh, 8rem) clamp(1.1rem, 5vw, 6vw) clamp(4.25rem, 6vh, 5.25rem);
   overflow: clip;
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -279,8 +281,8 @@ button {
 .section-shell {
   position: relative;
   z-index: 2;
-  width: min(1320px, 100%);
-  min-height: calc(100svh - 13rem);
+  width: min(1280px, 100%);
+  min-height: calc(100svh - 12rem);
   margin: 0 auto;
 }
 
@@ -385,16 +387,16 @@ button {
 
 .display-title,
 .section-title {
-  margin: 0.75rem 0 0;
+  margin: 0.7rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 7vw, 5.4rem);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font-size: clamp(3.1rem, 6.6vw, 5.15rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
 }
 
 .section-title {
-  font-size: clamp(2.6rem, 5.2vw, 4.3rem);
-  line-height: 1;
+  font-size: clamp(2.55rem, 5vw, 4.05rem);
+  line-height: 0.98;
 }
 
 .section-title--light {
@@ -410,13 +412,13 @@ button {
 .theme-banner {
   display: grid;
   gap: 0.45rem;
-  max-width: 48rem;
-  margin-top: 1rem;
-  padding: 1rem 1.15rem;
+  max-width: 44rem;
+  margin-top: 0.95rem;
+  padding: 0.92rem 1.05rem;
   border: 1px solid rgba(242, 162, 12, 0.16);
   border-radius: 1.25rem;
   background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 14px 28px rgba(18, 25, 35, 0.08);
+  box-shadow: 0 12px 24px rgba(18, 25, 35, 0.07);
 }
 
 .theme-banner span {
@@ -428,8 +430,8 @@ button {
 }
 
 .theme-banner strong {
-  font-size: clamp(1rem, 1.3vw, 1.18rem);
-  line-height: 1.5;
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+  line-height: 1.45;
   color: var(--green-deep);
 }
 
@@ -444,16 +446,16 @@ button {
 
 .hero-hook--compact {
   max-width: 20ch;
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
-  line-height: 1.35;
+  font-size: clamp(1.18rem, 1.75vw, 1.5rem);
+  line-height: 1.4;
 }
 
 .section-support {
-  margin: 1.2rem 0 0;
-  max-width: 58ch;
+  margin: 1rem 0 0;
+  max-width: 60ch;
   color: var(--muted);
-  font-size: clamp(1.02rem, 1.45vw, 1.28rem);
-  line-height: 1.6;
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.58;
 }
 
 .section-support--light {
@@ -462,8 +464,8 @@ button {
 
 .accent-line {
   width: 160px;
-  height: 12px;
-  margin: 1.2rem 0 1.55rem;
+  height: 10px;
+  margin: 1rem 0 1.35rem;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--gold), var(--gold-deep));
 }
@@ -486,7 +488,7 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: center;
-  gap: 4rem;
+  gap: clamp(2rem, 4vw, 3.8rem);
 }
 
 .problem-shell,
@@ -494,7 +496,7 @@ button {
 .beyond-shell {
   display: grid;
   align-content: center;
-  gap: 2.25rem;
+  gap: 1.9rem;
 }
 
 .hero-stage,
@@ -509,7 +511,7 @@ button {
   border: 1px solid rgba(23, 32, 43, 0.08);
   border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-card);
 }
 
 .frame img {
@@ -600,11 +602,11 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.72rem 1rem;
+  padding: 0.68rem 0.94rem;
   border-radius: 999px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   box-shadow: inset 0 0 0 1px rgba(23, 32, 43, 0.04);
 }
 
@@ -674,10 +676,10 @@ button {
   grid-template-columns: auto 1fr;
   gap: 0.8rem;
   align-items: start;
-  padding: 0.95rem 1rem;
+  padding: 0.88rem 0.95rem;
   border-radius: 1.15rem;
   background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 12px 26px rgba(18, 25, 35, 0.08);
+  box-shadow: 0 10px 22px rgba(18, 25, 35, 0.08);
 }
 
 .scenario-bullet p {
@@ -696,7 +698,7 @@ button {
 
 .paperwork-scene {
   position: relative;
-  min-height: 620px;
+  min-height: 590px;
 }
 
 .paper-stack {
@@ -1015,7 +1017,7 @@ button {
 .proof-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: 2.2rem;
+  gap: 1.7rem;
   align-items: start;
 }
 
@@ -1114,18 +1116,18 @@ button {
 .impact-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-  margin-top: 2.4rem;
+  gap: 1rem;
+  margin-top: 2rem;
 }
 
 .impact-card {
   display: grid;
   gap: 1rem;
-  padding: 1rem;
+  padding: 0.92rem;
   border-radius: 1.85rem;
   background: rgba(255, 255, 255, 0.74);
   border: 1px solid rgba(23, 32, 43, 0.08);
-  box-shadow: 0 18px 40px rgba(18, 25, 35, 0.09);
+  box-shadow: 0 14px 30px rgba(18, 25, 35, 0.09);
 }
 
 .impact-card__frame {
@@ -1163,7 +1165,7 @@ button {
   border-radius: 2.4rem;
   background: rgba(255, 255, 255, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 24px 54px rgba(18, 25, 35, 0.12);
+  box-shadow: 0 20px 44px rgba(18, 25, 35, 0.11);
   backdrop-filter: blur(18px);
 }
 
@@ -1290,11 +1292,11 @@ button {
 }
 
 .fuel-board {
-  padding: 1.4rem;
+  padding: 1.25rem;
   border-radius: 2rem;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 247, 239, 0.94));
   border: 1px solid rgba(23, 32, 43, 0.08);
-  box-shadow: var(--shadow-strong);
+  box-shadow: 0 24px 52px rgba(12, 22, 32, 0.16);
 }
 
 .fuel-bars {
@@ -1353,11 +1355,11 @@ button {
   display: grid;
   gap: 0.6rem;
   max-width: 760px;
-  padding: 2rem 2.1rem;
+  padding: 1.85rem 1.95rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2rem;
   background: rgba(7, 27, 22, 0.55);
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(18px);
 }
 
@@ -1444,10 +1446,10 @@ button {
 
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 32px, 0) scale(0.985);
+  transform: translate3d(0, 20px, 0) scale(0.992);
   transition:
-    opacity 720ms cubic-bezier(0.2, 0.7, 0, 1),
-    transform 720ms cubic-bezier(0.2, 0.7, 0, 1);
+    opacity var(--transition-smooth),
+    transform var(--transition-smooth);
   transition-delay: var(--delay, 0ms);
 }
 
@@ -1460,7 +1462,7 @@ button {
 .section.is-visible .hero-stage,
 .section.is-visible .solution-stage,
 .section.is-visible .proof-stage {
-  animation: driftIn 800ms cubic-bezier(0.2, 0.7, 0, 1) both;
+  animation: driftIn 620ms cubic-bezier(0.2, 0.7, 0, 1) both;
 }
 
 .section-footer {
@@ -1490,7 +1492,7 @@ button {
 @keyframes driftIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 32px, 0) scale(0.98);
+    transform: translate3d(0, 22px, 0) scale(0.99);
   }
   to {
     opacity: 1;
@@ -1512,9 +1514,9 @@ button {
   .assistant-float,
   .assistant-frame {
     position: relative;
-    width: min(320px, 70%);
+    width: min(320px, 68%);
     inset: auto;
-    margin: -2rem 0 0 auto;
+    margin: -1rem 0 0 auto;
   }
 
   .stage-note--gold,
@@ -1526,11 +1528,11 @@ button {
   }
 
   .orbit-scene {
-    min-height: 720px;
+    min-height: 680px;
   }
 
   .paperwork-scene {
-    min-height: 560px;
+    min-height: 520px;
   }
 }
 
@@ -1539,7 +1541,7 @@ button {
     top: 0.75rem;
     left: 0.75rem;
     right: 0.75rem;
-    padding: 0.8rem 0.9rem;
+    padding: 0.72rem 0.85rem;
   }
 
   .current-section-copy {
@@ -1557,10 +1559,18 @@ button {
   }
 
   .control-dock {
+    width: calc(100% - 2rem);
+    max-width: 420px;
+    justify-content: center;
     left: 50%;
     right: auto;
     bottom: 1rem;
     transform: translateX(-50%);
+  }
+
+  .dock-button {
+    flex: 1 1 0;
+    justify-content: center;
   }
 
   .impact-grid,
@@ -1575,7 +1585,7 @@ button {
   }
 
   .section {
-    padding: 7.5rem 1.15rem 7rem;
+    padding: 7rem 1.1rem 6.6rem;
   }
 
   .section-shell {
@@ -1590,6 +1600,10 @@ button {
 @media (max-width: 720px) {
   html {
     scroll-snap-type: y proximity;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   .brand-overline {
@@ -1615,8 +1629,20 @@ button {
     letter-spacing: -0.03em;
   }
 
+  .site-chrome {
+    gap: 0.75rem;
+  }
+
+  .brand-lockup {
+    gap: 0.7rem;
+  }
+
   .hero-hook {
     max-width: none;
+  }
+
+  .theme-banner strong {
+    font-size: 0.98rem;
   }
 
   .intro-brand-badge {
@@ -1652,6 +1678,7 @@ button {
 
   .paper-tag {
     width: fit-content;
+    max-width: 100%;
   }
 
   .stats-grid {
@@ -1680,7 +1707,7 @@ button {
   }
 
   .closing-panel {
-    padding: 1.4rem;
+    padding: 1.25rem;
   }
 
   .chip,
@@ -1691,6 +1718,10 @@ button {
   .theme-banner,
   .contact-card {
     width: 100%;
+  }
+
+  .scroll-hint {
+    display: none;
   }
 }
 

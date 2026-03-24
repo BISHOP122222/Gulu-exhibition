@@ -53,6 +53,7 @@
             </div>
             <div class="accent-line reveal" style="--delay:220ms"></div>
             <p class="hero-hook hero-hook--compact reveal" style="--delay:280ms">${section.hook}</p>
+            ${section.support ? `<p class="section-support reveal" style="--delay:350ms">${section.support}</p>` : ""}
             <div class="chip-row chip-row--intro">${pillList(section.tags, "gold")}</div>
           </div>
 
@@ -135,7 +136,7 @@
           <div class="copy-stack copy-stack--narrow">
             <p class="eyebrow reveal" style="--delay:40ms">${section.eyebrow}</p>
             <h2 class="section-title reveal" style="--delay:110ms">${section.title}</h2>
-            <p class="section-support reveal" style="--delay:190ms">${section.support}</p>
+            ${section.support ? `<p class="section-support reveal" style="--delay:190ms">${section.support}</p>` : ""}
             <div class="scenario-bullets">
               ${section.bullets
                 .map(
