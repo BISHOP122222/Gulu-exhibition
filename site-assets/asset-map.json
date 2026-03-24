@@ -1,0 +1,19 @@
+{
+  "logoMark": "site-assets/logo-mark.png",
+  "logoBadge": "site-assets/logo-badge.png",
+  "favicon": "site-assets/favicon.png",
+  "approval_timeline": "site-assets/approval-timeline.png",
+  "requisition_details": "site-assets/requisition-details.png",
+  "route_map": "site-assets/route-map.png",
+  "reports_dashboard": "site-assets/reports-dashboard.png",
+  "dashboard_blur": "site-assets/dashboard-blur.png",
+  "dashboard_ai_overlay": "site-assets/dashboard-ai-overlay.png",
+  "drivers_screen": "site-assets/drivers-screen.png",
+  "vehicles_screen": "site-assets/vehicles-screen.png",
+  "messages_screen": "site-assets/messages-screen.png",
+  "analytics_screen": "site-assets/analytics-screen.png",
+  "requisitions_screen": "site-assets/requisitions-screen.png",
+  "dashboard_greeting": "site-assets/dashboard-greeting.png",
+  "user_management": "site-assets/user-management.png",
+  "ai_assistant": "site-assets/ai-assistant.png"
+}

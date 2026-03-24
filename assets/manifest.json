@@ -1,0 +1,64 @@
+{
+  "logo": {
+    "source": "uganda-martyrs-university-umu-logo-png_seeklogo-550311 (1).png",
+    "crop": [110, 0, 490, 360]
+  },
+  "screens": {
+    "approval_timeline": {
+      "source": "requisition flow.png",
+      "crop": [410, 90, 1635, 900]
+    },
+    "requisition_details": {
+      "source": "requisition details.png",
+      "crop": [450, 160, 1360, 790]
+    },
+    "route_map": {
+      "source": "map.png",
+      "crop": [490, 310, 1320, 905]
+    },
+    "reports_dashboard": {
+      "source": "reports dashboard.png",
+      "crop": [360, 120, 1840, 900]
+    },
+    "dashboard_blur": {
+      "source": "messages.png",
+      "crop": [320, 95, 1860, 930]
+    },
+    "dashboard_ai_overlay": {
+      "source": "Dashboard.png",
+      "crop": [330, 95, 1860, 930]
+    },
+    "drivers_screen": {
+      "source": "Drivers page.png",
+      "crop": [360, 110, 1835, 920]
+    },
+    "vehicles_screen": {
+      "source": "vehicles page.png",
+      "crop": [360, 110, 1835, 920]
+    },
+    "messages_screen": {
+      "source": "audit logs.png",
+      "crop": [390, 105, 1840, 920]
+    },
+    "analytics_screen": {
+      "source": "Analytics Dashboard.png",
+      "crop": [360, 110, 1835, 860]
+    },
+    "requisitions_screen": {
+      "source": "analytics chart by status.png",
+      "crop": [360, 110, 1835, 880]
+    },
+    "dashboard_greeting": {
+      "source": "Dashboard.png",
+      "crop": [360, 95, 1860, 930]
+    },
+    "user_management": {
+      "source": "Departments.png",
+      "crop": [360, 100, 1840, 920]
+    },
+    "ai_assistant": {
+      "source": "AI chatbot.png",
+      "crop": [0, 0, 600, 740]
+    }
+  }
+}
