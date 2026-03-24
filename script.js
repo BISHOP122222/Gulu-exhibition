@@ -47,18 +47,13 @@
             </div>
             <h2 class="display-title reveal" style="--delay:120ms">${section.title}</h2>
             <p class="section-subtitle reveal" style="--delay:180ms">${section.subtitle}</p>
-            <div class="accent-line reveal" style="--delay:220ms"></div>
-            <p class="hero-hook reveal" style="--delay:280ms">${section.hook}</p>
-            <p class="section-support reveal" style="--delay:350ms">${section.support}</p>
-            <div class="chip-row">${pillList(section.tags, "gold")}</div>
-            <div class="micro-badge-row">
-              ${section.badges
-                .map(
-                  (badge, index) =>
-                    `<div class="micro-badge reveal" style="--delay:${520 + index * 80}ms">${badge}</div>`,
-                )
-                .join("")}
+            <div class="theme-banner reveal" style="--delay:210ms">
+              <span>${section.themeLabel}</span>
+              <strong>${brand.theme}</strong>
             </div>
+            <div class="accent-line reveal" style="--delay:220ms"></div>
+            <p class="hero-hook hero-hook--compact reveal" style="--delay:280ms">${section.hook}</p>
+            <div class="chip-row chip-row--intro">${pillList(section.tags, "gold")}</div>
           </div>
 
           <div class="hero-stage reveal" style="--delay:220ms">
@@ -132,6 +127,73 @@
     `;
   }
 
+  function renderScenario(section) {
+    return `
+      <section id="${section.id}" class="section section-scenario" data-label="${section.nav}" data-index="${section.index}">
+        <div class="section-backdrop scenario-backdrop"></div>
+        <div class="section-shell scenario-shell">
+          <div class="copy-stack copy-stack--narrow">
+            <p class="eyebrow reveal" style="--delay:40ms">${section.eyebrow}</p>
+            <h2 class="section-title reveal" style="--delay:110ms">${section.title}</h2>
+            <p class="section-support reveal" style="--delay:190ms">${section.support}</p>
+            <div class="scenario-bullets">
+              ${section.bullets
+                .map(
+                  (bullet, index) => `
+                    <div class="scenario-bullet reveal" style="--delay:${260 + index * 80}ms">
+                      <span class="scenario-bullet__dot"></span>
+                      <p>${bullet}</p>
+                    </div>
+                  `,
+                )
+                .join("")}
+            </div>
+            <p class="section-footer reveal" style="--delay:520ms">${section.footer}</p>
+          </div>
+
+          <div class="paperwork-scene reveal" style="--delay:220ms" aria-hidden="true">
+            <div class="paper-stack paper-stack--back">
+              <div class="paper-card paper-card--tilt-left">
+                <div class="paper-card__header"></div>
+                <div class="paper-card__line"></div>
+                <div class="paper-card__line paper-card__line--short"></div>
+                <div class="paper-card__line"></div>
+                <div class="paper-card__stamp">PENDING</div>
+              </div>
+              <div class="paper-card paper-card--tilt-right">
+                <div class="paper-card__header"></div>
+                <div class="paper-card__line"></div>
+                <div class="paper-card__line"></div>
+                <div class="paper-card__line paper-card__line--short"></div>
+              </div>
+            </div>
+            <div class="paper-stack paper-stack--front">
+              <div class="paper-card paper-card--hero">
+                <div class="paper-card__badge">Transport Request</div>
+                <div class="paper-card__line"></div>
+                <div class="paper-card__line"></div>
+                <div class="paper-card__line paper-card__line--short"></div>
+                <div class="paper-card__chips">
+                  <span>Dean review</span>
+                  <span>Finance</span>
+                  <span>Estates</span>
+                </div>
+              </div>
+            </div>
+            <div class="paper-tag paper-tag--alert">
+              <span>Delayed</span>
+              <strong>Trip at risk</strong>
+            </div>
+            <div class="paper-tag paper-tag--gold">
+              <span>Manual workflow</span>
+              <strong>Too many handoffs</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
   function renderSolution(section) {
     return `
       <section id="${section.id}" class="section section-solution" data-label="${section.nav}" data-index="${section.index}">
@@ -180,7 +242,7 @@
           <div class="copy-stack">
             <p class="eyebrow reveal" style="--delay:40ms">${section.eyebrow}</p>
             <h2 class="section-title reveal" style="--delay:110ms">${section.title}</h2>
-            <p class="section-support reveal" style="--delay:190ms">${section.support}</p>
+            ${section.support ? `<p class="section-support reveal" style="--delay:190ms">${section.support}</p>` : ""}
           </div>
 
           <div class="proof-layout">
@@ -285,8 +347,8 @@
           <div class="copy-stack copy-stack--narrow">
             <p class="eyebrow reveal" style="--delay:40ms">${section.eyebrow}</p>
             <h2 class="section-title reveal" style="--delay:110ms">${section.title}</h2>
-            <p class="section-support reveal" style="--delay:190ms">${section.support}</p>
-            <p class="section-footer reveal" style="--delay:280ms">${section.footer}</p>
+            ${section.support ? `<p class="section-support reveal" style="--delay:190ms">${section.support}</p>` : ""}
+            ${section.footer ? `<p class="section-footer reveal" style="--delay:280ms">${section.footer}</p>` : ""}
           </div>
 
           <div class="orbit-scene reveal" style="--delay:260ms">
@@ -309,7 +371,7 @@
               .join("")}
           </div>
 
-          <div class="beyond-statement reveal" style="--delay:420ms">${section.centerMessage}</div>
+          ${section.centerMessage ? `<div class="beyond-statement reveal" style="--delay:420ms">${section.centerMessage}</div>` : ""}
         </div>
       </section>
     `;
@@ -391,6 +453,21 @@
             <h2 class="section-title section-title--light reveal" style="--delay:120ms">${section.title}</h2>
             <p class="section-support section-support--light reveal" style="--delay:200ms">${section.support}</p>
             <div class="closing-callout reveal" style="--delay:280ms">${section.callout}</div>
+            <div class="contact-card reveal" style="--delay:340ms">
+              <p class="contact-card__label">${section.contactHeading}</p>
+              <div class="contact-card__row">
+                ${section.contacts
+                  .map(
+                    (contact) => `
+                      <a class="contact-chip" href="tel:${contact}">${contact}</a>
+                    `,
+                  )
+                  .join("")}
+              </div>
+              <a class="portfolio-link" href="${section.portfolio}" target="_blank" rel="noreferrer">
+                ${section.portfolio}
+              </a>
+            </div>
             <div class="chip-row chip-row--closing">
               ${pillList(section.closers, "light")}
             </div>
@@ -407,6 +484,8 @@
         return renderIntro(section);
       case "problem":
         return renderProblem(section);
+      case "scenario":
+        return renderScenario(section);
       case "solution":
         return renderSolution(section);
       case "proof":
